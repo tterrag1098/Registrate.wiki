@@ -31,7 +31,7 @@ You may notice that `Builder` (and `AbstractBuilder`) has a lot of generic type 
 
 - `R`, the first type, is used for the "registry type" of the builder. This is the concrete base class that all registry objects must extend, and the type used for the forge registry itself. It's most likely your class that extends `ForgeRegistryEntry`. In this case, it's `CustomObject`.
 - `T` is the "actual type". This is redefined by the current class so that it can be whatever the type of the object currently being built is.
-- `P` is the type of the builder's parent. This is simply the type of object that will be returned back from [`build()`](https://ci.tterrag.com/job/Registrate/javadoc/com/tterrag/registrate/builders/Builder.html#build--)
+- `P` is the type of the builder's parent. This is simply the type of object that will be returned back from [`build()`](https://ci.tterrag.com/job/Registrate/javadoc/com/tterrag/registrate/builders/Builder.html#build--). Most of the time it will be `Registrate`, but can be different when builders create other builders.
 - `S`, finally, is simply a self type. It recursively references the current type, so that the right builder type can be returned from methods defined in superclasses, such as [`addData`](https://ci.tterrag.com/job/Registrate/javadoc/com/tterrag/registrate/builders/AbstractBuilder.html#addData-com.tterrag.registrate.providers.ProviderType-java.util.function.Consumer-).
 
 ## Using the Builder
