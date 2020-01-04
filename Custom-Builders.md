@@ -52,7 +52,7 @@ public <T extends CustomObject> CustomObjectBuilder<T, Registrate> customObject(
 }
 
 public <T extends CustomObject, P> CustomObjectBuilder<T, P> customObject(P parent, Supplier<? extends T> factory) {
-    return customObject(parent, currentName, factory);
+    return customObject(parent, currentName(), factory);
 }
 
 public <T extends CustomObject, P> CustomObjectBuilder<T, P> customObject(P parent, String name, Supplier<? extends T> factory) {
