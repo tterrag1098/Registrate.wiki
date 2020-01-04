@@ -11,7 +11,7 @@ To create custom builders, it's recommended to extend [`AbstractBuilder`](https:
 A simple builder implementation looks like this:
 
 ```java
-public class CustomObjectBuilder<T extends CustomObject, P> extends AbstractBuilder<CustomObject, T, P, CustomObject<T, P>> {
+public class CustomObjectBuilder<T extends CustomObject, P> extends AbstractBuilder<CustomObject, T, P, CustomObjectBuilder<T, P>> {
     
     private final Supplier<? extends T> factory;
 
